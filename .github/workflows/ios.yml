@@ -49,14 +49,14 @@ jobs:
           # .NET для iOS (26.0) випущено під Xcode 26.0, а на машині GitHub новіший Xcode.
           # Новіший Xcode зазвичай сумісний, тож вимикаємо лише перевірку версії
           # (див. https://aka.ms/xcode-requirement).
-          # Debug: Release-збірка зависала понад годину;
-          # --timestamp=none: для симулятора мітка часу Apple не потрібна (годинник машини розходиться),
-          # саме через неї не підписувався компонент hot reload.
+          # Debug: Release-збірка зависала понад годину.
+          # EnableCodeSigning=false: симулятору підпис не потрібен (бібліотеки .NET уже мають
+          # ad-hoc-підпис), а codesign на машинах GitHub падає з "timestamps differ ... check your system clock".
           set -o pipefail
           dotnet build FileSearchAI.iOS/FileSearchAI.iOS.csproj \
             -c Debug -f net10.0-ios -r iossimulator-arm64 \
             -p:ValidateXcodeVersion=false \
-            -p:CodesignExtraArgs=--timestamp=none 2>&1 | tee build.log
+            -p:EnableCodeSigning=false 2>&1 | tee build.log
 
       # Повний журнал без входу на GitHub не видно, тому помилки виводимо як примітки до запуску
       - name: Помилки збірки (примітки)
