@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:installLocation="auto">
+	<!-- інтернет не потрібен: усе локально.
+	     Окремі папки — через системний вибір (SAF), дозволів не треба.
+	     «Весь пристрій»: Android 11+ — доступ до всіх файлів, Android 7–10 — читання пам'яті. -->
+	<uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+	<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+	<!-- сповіщення й сервіс переднього плану, щоб довгу індексацію не зупиняла система -->
+	<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+	<uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+	<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+	<uses-permission android:name="android.permission.WAKE_LOCK" />
+	<!-- requestLegacyExternalStorage: Android 10 інакше не дає читати пам'ять звичайними шляхами -->
+	<application android:label="FileSearchAI" android:icon="@drawable/Icon"
+	             android:requestLegacyExternalStorage="true" />
+</manifest>

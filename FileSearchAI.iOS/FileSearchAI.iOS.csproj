@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- iOS-версія. Збирається лише на macOS з Xcode (Apple не дозволяє інакше),
+       тому перевірка йде в GitHub Actions: .github/workflows/ios.yml (симулятор, без підпису). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-ios</TargetFramework>
+    <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+    <RootNamespace>FileSearchAI.iOS</RootNamespace>
+    <ApplicationId>com.filesearchai.app</ApplicationId>
+    <ApplicationTitle>FileSearchAI</ApplicationTitle>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <!-- ONNX Runtime і SQLite — нативні бібліотеки, на iOS без JIT потрібен AOT (за замовчуванням) -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- моделі в пакет застосунку: FileSearchAI.app/Models/... (читаються напряму, копіювати не треба) -->
+    <BundleResource Include="..\ModelFiles\*" Link="Models\%(Filename)%(Extension)" />
+    <BundleResource Include="Icon.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia.iOS" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FileSearchAI\FileSearchAI.csproj" />
+  </ItemGroup>
+</Project>

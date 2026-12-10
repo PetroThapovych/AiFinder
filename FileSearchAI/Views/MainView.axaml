@@ -1,0 +1,87 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:models="using:FileSearchAI.Models"
+             x:Class="FileSearchAI.Views.MainView">
+    <Grid Margin="16" RowSpacing="12" RowDefinitions="Auto,Auto,Auto,Auto,Auto,*">
+
+        <!-- «Папка» — вибір через системний діалог; «Весь пристрій» — уся пам'ять
+             (Android: потрібен дозвіл на всі файли). «Стоп» видно лише під час індексації. -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,*,Auto" ColumnSpacing="8">
+            <Button x:Name="IndexButton" Click="OnIndexClicked" IsEnabled="False"
+                    HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+                <TextBlock Text="Індексувати папку" TextWrapping="Wrap" TextAlignment="Center" />
+            </Button>
+            <Button Grid.Column="1" x:Name="DeviceButton" Click="OnDeviceClicked" IsEnabled="False"
+                    HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+                <TextBlock Text="Індексувати весь пристрій" TextWrapping="Wrap" TextAlignment="Center" />
+            </Button>
+            <Button Grid.Column="2" x:Name="StopButton" Content="Стоп" Click="OnStopClicked"
+                    IsVisible="False" VerticalAlignment="Stretch" />
+        </Grid>
+
+        <TextBlock Grid.Row="1" x:Name="StatusLabel" TextWrapping="Wrap" />
+
+        <!-- кнопка «Шукати» потрібна на телефоні: Enter на екранній клавіатурі спрацьовує не завжди -->
+        <!-- фільтри в запиті: розширення (.pdf) і розмір (>10мб, <500кб) -->
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+            <TextBox x:Name="Bar" Watermark="Напр.: договір оренди .pdf >1мб" KeyDown="OnSearchKeyDown" />
+            <ComboBox Grid.Column="1" x:Name="ModeBox" SelectedIndex="0" VerticalAlignment="Stretch">
+                <ComboBoxItem Content="Усе" />
+                <ComboBoxItem Content="Файли" />
+                <ComboBoxItem Content="Папки" />
+            </ComboBox>
+            <Button Grid.Column="2" x:Name="SearchButton" Content="Шукати"
+                    Click="OnSearchClicked" IsEnabled="False" />
+        </Grid>
+
+        <TextBlock Grid.Row="3" x:Name="PhotoHeader" Text="Фото" FontWeight="Bold" />
+
+        <ScrollViewer Grid.Row="4" x:Name="PhotoStrip" Height="230" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+            <ItemsControl x:Name="ImagesView">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" Spacing="8" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="models:ImageResult">
+                        <StackPanel Width="160">
+                            <Image Source="{Binding Source}" Height="160" Stretch="UniformToFill" />
+                            <TextBlock Text="{Binding Name}" FontSize="11" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Text="{Binding ScoreText}" FontSize="11" Foreground="Gray" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- у списку і папки, і файли: шаблон вибирається за типом елемента -->
+        <ListBox Grid.Row="5" x:Name="ResultsView">
+            <ListBox.DataTemplates>
+                <DataTemplate DataType="models:FolderRecord" x:DataType="models:FolderRecord">
+                    <StackPanel Margin="4">
+                        <TextBlock FontWeight="Bold" TextWrapping="Wrap">
+                            <Run Text="📁 " /><Run Text="{Binding Name}" />
+                        </TextBlock>
+                        <TextBlock Text="{Binding DisplayPath}" FontSize="11" Foreground="Gray"
+                                   TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{Binding SizeText}" FontSize="12" />
+                    </StackPanel>
+                </DataTemplate>
+                <DataTemplate DataType="models:FileRecord" x:DataType="models:FileRecord">
+                    <StackPanel Margin="4">
+                        <TextBlock FontWeight="Bold" TextWrapping="Wrap">
+                            <Run Text="{Binding Name}" />
+                            <Run Text="{Binding SizeText}" FontWeight="Normal" FontSize="11" Foreground="Gray" />
+                        </TextBlock>
+                        <TextBlock Text="{Binding DisplayPath}" FontSize="11" Foreground="Gray"
+                                   TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{Binding Snippet}" FontSize="12" MaxLines="2"
+                                   TextWrapping="Wrap" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.DataTemplates>
+        </ListBox>
+
+    </Grid>
+</UserControl>

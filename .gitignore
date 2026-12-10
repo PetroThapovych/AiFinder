@@ -1,0 +1,8 @@
+bin/
+obj/
+ModelFiles/*.onnx
+ModelFiles/*.model
+ModelFiles/*.safetensors
+_old_full_models/
+*.user
+.vs/
