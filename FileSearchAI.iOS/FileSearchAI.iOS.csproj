@@ -10,7 +10,9 @@
     <ApplicationTitle>FileSearchAI</ApplicationTitle>
     <ApplicationVersion>1</ApplicationVersion>
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
-    <!-- ONNX Runtime і SQLite — нативні бібліотеки, на iOS без JIT потрібен AOT (за замовчуванням) -->
+    <!-- ONNX Runtime підключається як статична бібліотека й використовує системні фреймворки
+         Apple (CoreML, Network), які пакет сам не додає до лінкування -->
+    <MtouchExtraArgs>--gcc_flags "-framework CoreML -framework Network -framework Foundation"</MtouchExtraArgs>
   </PropertyGroup>
 
   <ItemGroup>
