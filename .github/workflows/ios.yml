@@ -48,10 +48,13 @@ jobs:
           # .NET для iOS (26.0) випущено під Xcode 26.0, а на машині GitHub новіший Xcode.
           # Новіший Xcode зазвичай сумісний, тож вимикаємо лише перевірку версії
           # (див. https://aka.ms/xcode-requirement).
+          # Release: без компонента hot reload, який codesign на машинах GitHub не підписує;
+          # --timestamp=none: для симулятора мітка часу Apple не потрібна (годинник машини розходиться).
           set -o pipefail
           dotnet build FileSearchAI.iOS/FileSearchAI.iOS.csproj \
-            -c Debug -f net10.0-ios -r iossimulator-arm64 \
-            -p:ValidateXcodeVersion=false 2>&1 | tee build.log
+            -c Release -f net10.0-ios -r iossimulator-arm64 \
+            -p:ValidateXcodeVersion=false \
+            -p:CodesignExtraArgs=--timestamp=none 2>&1 | tee build.log
 
       # Повний журнал без входу на GitHub не видно, тому помилки виводимо як примітки до запуску
       - name: Помилки збірки (примітки)
