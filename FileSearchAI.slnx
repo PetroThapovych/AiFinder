@@ -2,5 +2,4 @@
   <Project Path="FileSearchAI/FileSearchAI.csproj" />
   <Project Path="FileSearchAI.Desktop/FileSearchAI.Desktop.csproj" />
   <Project Path="FileSearchAI.Android/FileSearchAI.Android.csproj" />
-  <Project Path="FileSearchAI.iOS/FileSearchAI.iOS.csproj" />
 </Solution>
